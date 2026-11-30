@@ -1,0 +1,73 @@
+# maritime-domain-awareness
+
+**Open-source AIS analytics for maritime domain awareness: detect vessels going dark, impossible position jumps (spoofing), loitering, ship-to-ship rendezvous and slow transits over undersea cables and pipelines, then rank tracks by anomaly score.**
+
+![CI](https://github.com/micvittorio-unh/maritime-domain-awareness/actions/workflows/ci.yml/badge.svg)
+![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)
+
+![demo](docs/figures/mda.png)
+
+## Why this matters
+
+Since 2022, damage to Baltic Sea power and telecom cables and gas pipelines has made **critical undersea infrastructure protection** a NATO priority (e.g. the *Baltic Sentry* activity launched in 2025). The same analytics serve sanctions enforcement against "shadow fleet" oil transfers, illegal fishing (IUU) control, and search and rescue.
+
+AIS data is public in many regions. What analysts lack are **transparent, testable detectors** they can audit and explain to decision-makers. That is what this repo provides.
+
+## Detectors
+
+| Function | Behaviour | Typical relevance |
+|---|---|---|
+| `detect_gaps` | Transmission gaps while underway, with **distance travelled while dark** | Sanctions evasion, IUU fishing, covert activity |
+| `detect_teleports` | Implied speed > 50 kn | GNSS spoofing/jamming, MMSI sharing, falsified positions |
+| `detect_loitering` | Prolonged low speed away from port | Waiting for transfers, surveillance, drifting |
+| `detect_encounters` | Two vessels within 500 m, both slow, ≥ 60 min (KD-tree, time-binned) | Ship-to-ship transfers |
+| `cable_proximity_events` | Slow transit within 1 km of a cable or pipeline polyline, with **km covered along the route** | Anchor-drag signature linked to cable damage |
+| `track_features` + `score_tracks` | Isolation Forest on per-track behaviour features | Triage: what should an analyst look at first? |
+
+Demo output on the synthetic Gulf of Finland scenario: every injected behaviour is found, with no false positives, and the five injected vessels rank in the top five anomaly scores.
+
+```
+Slow transits over undersea cable:
+       mmsi    minutes  km_along_cable  mean_sog  min_dist_km
+  230000004     876.00           81.59      2.99         0.23
+```
+
+## Quick start
+
+```bash
+pip install -e ".[dev]"
+python examples/demo.py
+```
+
+```python
+import pandas as pd
+from mda import clean_ais, add_kinematics, detect_gaps, cable_proximity_events
+ais = add_kinematics(clean_ais(pd.read_csv("ais.csv")))   # mmsi,timestamp,lat,lon,sog,cog
+dark = detect_gaps(ais, min_gap_hours=3)
+```
+
+## Free AIS sources
+
+- **Danish Maritime Authority**: full historical AIS for Danish waters, covering the western Baltic and Kattegat
+- **NOAA / BOEM MarineCadastre.gov**: US coastal AIS
+- **Norwegian Coastal Administration**: open data
+- **Global Fishing Watch**: fishing activity, encounters and SAR vessel detections, with a free API
+- Cable routes: TeleGeography Submarine Cable Map and EMODnet Human Activities
+
+## Responsible use
+
+These detectors flag **behaviour that warrants a closer look**. They do not establish intent or wrongdoing. AIS gaps often have innocent causes such as coverage holes, equipment faults or legitimate security practice. Always compare against the base rate in the same area and corroborate with other sources (SAR imagery, radar, port records) before drawing conclusions.
+
+## References
+
+- Miller, N. A. et al. (2018). Identifying global patterns of transshipment behavior. *Frontiers in Marine Science*, 5.
+- Welch, H. et al. (2022). Hot spots of unseen fishing vessels. *Science Advances*, 8(44).
+- Riveiro, M., Pallotta, G., & Vespe, M. (2018). Maritime anomaly detection: a review. *WIREs Data Mining and Knowledge Discovery*, 8(5).
+- Liu, F. T., Ting, K. M., & Zhou, Z.-H. (2008). Isolation Forest. *ICDM*.
+
+## Citation and license
+
+See [`CITATION.cff`](CITATION.cff). MIT-licensed.
+
+---
+Developed by **Michele Vittorio**, Center for Analytics, University of New Haven.

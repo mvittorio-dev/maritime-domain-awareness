@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "maritime-domain-awareness: AIS analytics for maritime domain awareness: dark-gap detection, loitering, ship-to-ship rendezvous and trajectory anomaly scoring near critical undersea infrastructure"
+authors:
+  - family-names: Vittorio
+    given-names: Michele
+    affiliation: "Center for Analytics, University of New Haven"
+version: 0.1.0
+date-released: "2026-12-01"
+license: MIT
+repository-code: "https://github.com/micvittorio-unh/maritime-domain-awareness"
+keywords: ["maritime-domain-awareness", "ais", "nato", "anomaly-detection", "critical-infrastructure", "national-security", "osint", "trajectory-analysis"]
