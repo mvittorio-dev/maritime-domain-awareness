@@ -60,10 +60,10 @@ These detectors flag **behaviour that warrants a closer look**. They do not esta
 
 ## References
 
-- Miller, N. A., Roan, A., Hochberg, T., Amos, J., & Kroodsma, D. A. (2018). Identifying global patterns of transshipment behavior. *Frontiers in Marine Science*, 5, 240. https://doi.org/10.3389/fmars.2018.00240
-- Welch, H., et al. (2022). Hot spots of unseen fishing vessels. *Science Advances*, 8(44), eabq2109. https://doi.org/10.1126/sciadv.abq2109
-- Riveiro, M., Pallotta, G., & Vespe, M. (2018). Maritime anomaly detection: A review. *WIREs Data Mining and Knowledge Discovery*, 8(5), e1266. https://doi.org/10.1002/widm.1266
-- Liu, F. T., Ting, K. M., & Zhou, Z.-H. (2008). Isolation Forest. In *Proceedings of the 8th IEEE International Conference on Data Mining (ICDM)* (pp. 413–422). https://doi.org/10.1109/ICDM.2008.17
+- Miller, N. A., Roan, A., Hochberg, T., Amos, J., & Kroodsma, D. A. (2018). Identifying global patterns of transshipment behavior. *Frontiers in Marine Science*, 5, 240. https://doi.org/10.3389/fmars.2018.00240 — *Why here:* Defines AIS encounter and loitering signatures of at-sea transshipment; the basis for `behaviours.py`.
+- Welch, H., et al. (2022). Hot spots of unseen fishing vessels. *Science Advances*, 8(44), eabq2109. https://doi.org/10.1126/sciadv.abq2109 — *Why here:* Global analysis of AIS disabling events; the motivation and thresholds for the gap detection in `ais.py`.
+- Riveiro, M., Pallotta, G., & Vespe, M. (2018). Maritime anomaly detection: A review. *WIREs Data Mining and Knowledge Discovery*, 8(5), e1266. https://doi.org/10.1002/widm.1266 — *Why here:* Survey of maritime anomaly detection that places the rule-based and ML approaches here in context.
+- Liu, F. T., Ting, K. M., & Zhou, Z.-H. (2008). Isolation Forest. In *Proceedings of the 8th IEEE International Conference on Data Mining (ICDM)* (pp. 413–422). https://doi.org/10.1109/ICDM.2008.17 — *Why here:* The Isolation Forest algorithm used in `anomaly.py` to rank unusual voyages.
 
 ## Citation and license
 
