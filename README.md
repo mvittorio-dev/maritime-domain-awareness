@@ -60,10 +60,10 @@ These detectors flag **behaviour that warrants a closer look**. They do not esta
 
 ## References
 
-- Miller, N. A. et al. (2018). Identifying global patterns of transshipment behavior. *Frontiers in Marine Science*, 5.
-- Welch, H. et al. (2022). Hot spots of unseen fishing vessels. *Science Advances*, 8(44).
-- Riveiro, M., Pallotta, G., & Vespe, M. (2018). Maritime anomaly detection: a review. *WIREs Data Mining and Knowledge Discovery*, 8(5).
-- Liu, F. T., Ting, K. M., & Zhou, Z.-H. (2008). Isolation Forest. *ICDM*.
+- Miller, N. A., Roan, A., Hochberg, T., Amos, J., & Kroodsma, D. A. (2018). Identifying global patterns of transshipment behavior. *Frontiers in Marine Science*, 5, 240. https://doi.org/10.3389/fmars.2018.00240
+- Welch, H., et al. (2022). Hot spots of unseen fishing vessels. *Science Advances*, 8(44), eabq2109. https://doi.org/10.1126/sciadv.abq2109
+- Riveiro, M., Pallotta, G., & Vespe, M. (2018). Maritime anomaly detection: A review. *WIREs Data Mining and Knowledge Discovery*, 8(5), e1266. https://doi.org/10.1002/widm.1266
+- Liu, F. T., Ting, K. M., & Zhou, Z.-H. (2008). Isolation Forest. In *Proceedings of the 8th IEEE International Conference on Data Mining (ICDM)* (pp. 413–422). https://doi.org/10.1109/ICDM.2008.17
 
 ## Citation and license
 
