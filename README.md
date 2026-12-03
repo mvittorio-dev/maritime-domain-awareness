@@ -2,7 +2,7 @@
 
 **Open-source AIS analytics for maritime domain awareness: detect vessels going dark, impossible position jumps (spoofing), loitering, ship-to-ship rendezvous and slow transits over undersea cables and pipelines, then rank tracks by anomaly score.**
 
-![CI](https://github.com/micvittorio-unh/maritime-domain-awareness/actions/workflows/ci.yml/badge.svg)
+![CI](https://github.com/mvittorio-dev/maritime-domain-awareness/actions/workflows/ci.yml/badge.svg)
 ![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)
 
 ![demo](docs/figures/mda.png)
@@ -70,4 +70,4 @@ These detectors flag **behaviour that warrants a closer look**. They do not esta
 See [`CITATION.cff`](CITATION.cff). MIT-licensed.
 
 ---
-Developed by **Michele Vittorio**, Center for Analytics, University of New Haven.
+Developed by **Michele Vittorio**.
