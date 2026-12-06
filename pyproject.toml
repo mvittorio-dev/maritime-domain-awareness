@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "maritime-domain-awareness"
 version = "0.1.0"
-description = "AIS analytics for maritime domain awareness: dark-gap detection, loitering, ship-to-ship rendezvous and trajectory anomaly scoring near critical undersea infrastructure"
+description = "AIS analytics: vessels going dark, spoofing, loitering, ship-to-ship transfers and slow transits over undersea cables, with anomaly ranking"
 readme = "README.md"
 license = {text = "MIT"}
 authors = [{name = "Michele Vittorio"}]

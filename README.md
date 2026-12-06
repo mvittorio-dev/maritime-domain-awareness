@@ -1,27 +1,27 @@
 # maritime-domain-awareness
 
-**Open-source AIS analytics for maritime domain awareness: detect vessels going dark, impossible position jumps (spoofing), loitering, ship-to-ship rendezvous and slow transits over undersea cables and pipelines, then rank tracks by anomaly score.**
+AIS analytics for maritime domain awareness. It flags vessels going dark, impossible position jumps (possible spoofing), loitering, ship-to-ship meetings and slow transits over undersea cables and pipelines, then ranks tracks by anomaly score.
 
 ![CI](https://github.com/mvittorio-dev/maritime-domain-awareness/actions/workflows/ci.yml/badge.svg)
 ![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)
 
 ![demo](docs/figures/mda.png)
 
-## Why this matters
+## Background
 
-Since 2022, damage to Baltic Sea power and telecom cables and gas pipelines has made **critical undersea infrastructure protection** a NATO priority (e.g. the *Baltic Sentry* activity launched in 2025). The same analytics serve sanctions enforcement against "shadow fleet" oil transfers, illegal fishing (IUU) control, and search and rescue.
+Since 2022, damage to Baltic Sea power and telecom cables and gas pipelines has made critical undersea infrastructure protection a NATO priority (e.g. the *Baltic Sentry* activity launched in 2025). The same analytics serve sanctions enforcement against "shadow fleet" oil transfers, illegal fishing (IUU) control, and search and rescue.
 
-AIS data is public in many regions. What analysts lack are **transparent, testable detectors** they can audit and explain to decision-makers. That is what this repo provides.
+AIS data is public in many regions. What is often missing are simple detectors whose logic an analyst can check and explain to a decision-maker. This repo tries to fill that gap.
 
 ## Detectors
 
 | Function | Behaviour | Typical relevance |
 |---|---|---|
-| `detect_gaps` | Transmission gaps while underway, with **distance travelled while dark** | Sanctions evasion, IUU fishing, covert activity |
+| `detect_gaps` | Transmission gaps while underway, with distance travelled while dark | Sanctions evasion, IUU fishing, covert activity |
 | `detect_teleports` | Implied speed > 50 kn | GNSS spoofing/jamming, MMSI sharing, falsified positions |
 | `detect_loitering` | Prolonged low speed away from port | Waiting for transfers, surveillance, drifting |
 | `detect_encounters` | Two vessels within 500 m, both slow, ≥ 60 min (KD-tree, time-binned) | Ship-to-ship transfers |
-| `cable_proximity_events` | Slow transit within 1 km of a cable or pipeline polyline, with **km covered along the route** | Anchor-drag signature linked to cable damage |
+| `cable_proximity_events` | Slow transit within 1 km of a cable or pipeline polyline, with km covered along the route | Anchor-drag signature linked to cable damage |
 | `track_features` + `score_tracks` | Isolation Forest on per-track behaviour features | Triage: what should an analyst look at first? |
 
 Demo output on the synthetic Gulf of Finland scenario: every injected behaviour is found, with no false positives, and the five injected vessels rank in the top five anomaly scores.
@@ -56,18 +56,22 @@ dark = detect_gaps(ais, min_gap_hours=3)
 
 ## Responsible use
 
-These detectors flag **behaviour that warrants a closer look**. They do not establish intent or wrongdoing. AIS gaps often have innocent causes such as coverage holes, equipment faults or legitimate security practice. Always compare against the base rate in the same area and corroborate with other sources (SAR imagery, radar, port records) before drawing conclusions.
+These detectors flag behaviour that warrants a closer look. They do not establish intent or wrongdoing. AIS gaps often have innocent causes such as coverage holes, equipment faults or legitimate security practice. Always compare against the base rate in the same area and corroborate with other sources (SAR imagery, radar, port records) before drawing conclusions.
 
 ## References
 
-- Miller, N. A., Roan, A., Hochberg, T., Amos, J., & Kroodsma, D. A. (2018). Identifying global patterns of transshipment behavior. *Frontiers in Marine Science*, 5, 240. https://doi.org/10.3389/fmars.2018.00240 — *Why here:* Defines AIS encounter and loitering signatures of at-sea transshipment; the basis for `behaviours.py`.
-- Welch, H., et al. (2022). Hot spots of unseen fishing vessels. *Science Advances*, 8(44), eabq2109. https://doi.org/10.1126/sciadv.abq2109 — *Why here:* Global analysis of AIS disabling events; the motivation and thresholds for the gap detection in `ais.py`.
-- Riveiro, M., Pallotta, G., & Vespe, M. (2018). Maritime anomaly detection: A review. *WIREs Data Mining and Knowledge Discovery*, 8(5), e1266. https://doi.org/10.1002/widm.1266 — *Why here:* Survey of maritime anomaly detection that places the rule-based and ML approaches here in context.
-- Liu, F. T., Ting, K. M., & Zhou, Z.-H. (2008). Isolation Forest. In *Proceedings of the 8th IEEE International Conference on Data Mining (ICDM)* (pp. 413–422). https://doi.org/10.1109/ICDM.2008.17 — *Why here:* The Isolation Forest algorithm used in `anomaly.py` to rank unusual voyages.
+- Miller, N. A., Roan, A., Hochberg, T., Amos, J., & Kroodsma, D. A. (2018). Identifying global patterns of transshipment behavior. *Frontiers in Marine Science*, 5, 240. https://doi.org/10.3389/fmars.2018.00240
+  Defines AIS encounter and loitering signatures of at-sea transshipment; the basis for `behaviours.py`.
+- Welch, H., et al. (2022). Hot spots of unseen fishing vessels. *Science Advances*, 8(44), eabq2109. https://doi.org/10.1126/sciadv.abq2109
+  Global analysis of AIS disabling events; the motivation and thresholds for the gap detection in `ais.py`.
+- Riveiro, M., Pallotta, G., & Vespe, M. (2018). Maritime anomaly detection: A review. *WIREs Data Mining and Knowledge Discovery*, 8(5), e1266. https://doi.org/10.1002/widm.1266
+  Survey of maritime anomaly detection that places the rule-based and ML approaches here in context.
+- Liu, F. T., Ting, K. M., & Zhou, Z.-H. (2008). Isolation Forest. In *Proceedings of the 8th IEEE International Conference on Data Mining (ICDM)* (pp. 413–422). https://doi.org/10.1109/ICDM.2008.17
+  The Isolation Forest algorithm used in `anomaly.py` to rank unusual voyages.
 
 ## Citation and license
 
 See [`CITATION.cff`](CITATION.cff). MIT-licensed.
 
 ---
-Developed by **Michele Vittorio**.
+Maintained by Michele Vittorio.
