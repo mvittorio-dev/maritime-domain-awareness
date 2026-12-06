@@ -73,7 +73,8 @@ def cable_proximity_events(df, cable_latlon, buffer_km=1.0, max_sog=6.0, min_min
     least ``min_minutes``. Slow, prolonged transits along a cable route are the
     signature reported in several anchor-drag damage incidents.
 
-    Returns events with duration, along-cable distance covered and mean speed.
+    Returns events with start/end time, duration, distance covered inside the zone,
+    mean speed, closest approach and mean position (``lat``, ``lon``).
     """
     lat0, lon0 = np.mean(cable_latlon, axis=0)
     cx, cy = to_local_km(cable_latlon[:, 0], cable_latlon[:, 1], lat0, lon0)
@@ -89,7 +90,7 @@ def cable_proximity_events(df, cable_latlon, buffer_km=1.0, max_sog=6.0, min_min
             if mins < min_minutes:
                 continue
             path = np.hypot(np.diff(x[i:j + 1]), np.diff(y[i:j + 1])).sum()
-            out.append({"mmsi": mmsi, "start": seg["timestamp"].iloc[0], "minutes": mins,
-                        "km_along_cable": path, "mean_sog": seg["sog"].mean(),
-                        "min_dist_km": dist[i:j + 1].min()})
+            out.append({"mmsi": mmsi, "start": seg["timestamp"].iloc[0], "end": seg["timestamp"].iloc[-1],
+                        "minutes": mins, "km_along_cable": path, "mean_sog": seg["sog"].mean(),
+                        "min_dist_km": dist[i:j + 1].min(), "lat": seg["lat"].mean(), "lon": seg["lon"].mean()})
     return pd.DataFrame(out).sort_values("minutes", ascending=False) if out else pd.DataFrame(out)

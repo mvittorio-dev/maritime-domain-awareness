@@ -50,9 +50,15 @@ def detect_gaps(df, min_gap_hours=2.0, min_sog_before=1.0):
     return ev.reset_index(drop=True)
 
 
-def detect_teleports(df, max_kn=50.0):
+def detect_teleports(df, max_kn=50.0, min_km=0.0):
     """Physically impossible jumps (implied speed > ``max_kn``): GNSS spoofing/jamming,
-    MMSI sharing between vessels, or manipulated positions."""
+    MMSI sharing between vessels, or manipulated positions.
+
+    ``min_km`` ignores jumps shorter than that distance. Real feeds merged from several
+    receivers often hold fixes one or two seconds apart that differ by tens of metres;
+    those imply high speeds but are timing and rounding noise, not spoofing. A value of
+    0.5-1 km removes them.
+    """
     d = add_kinematics(df) if "implied_kn" not in df else df
-    return d[(d["implied_kn"] > max_kn) & (d["dt_min"] > 0)][
-        ["mmsi", "timestamp", "lat", "lon", "implied_kn"]].reset_index(drop=True)
+    return d[(d["implied_kn"] > max_kn) & (d["dt_min"] > 0) & (d["dist_km"] >= min_km)][
+        ["mmsi", "timestamp", "lat", "lon", "implied_kn", "dist_km"]].reset_index(drop=True)
