@@ -58,6 +58,26 @@ dark = detect_gaps(ais, min_gap_hours=3)
 
 These detectors flag behaviour that warrants a closer look. They do not establish intent or wrongdoing. AIS gaps often have innocent causes such as coverage holes, equipment faults or legitimate security practice. Always compare against the base rate in the same area and corroborate with other sources (SAR imagery, radar, port records) before drawing conclusions.
 
+## Maps and GIS files
+
+`python examples/gis_outputs.py` writes the results as standard GIS files and draws the map below. Copies are in [`docs/sample_outputs/`](docs/sample_outputs/) (synthetic traffic in the Gulf of Finland, EPSG:4326).
+
+![map](docs/figures/mda_events_map.png)
+
+| File | Contents |
+|---|---|
+| [`mda_events.gpkg`](docs/sample_outputs/mda_events.gpkg) | layers: tracks (one line per vessel, with anomaly score and rank), ais_gaps (where AIS went off and came back), encounters (ship-to-ship meetings), loitering, teleports (impossible jumps), cable (the route) |
+
+The GeoPackage holds several layers and opens directly in ArcGIS Pro (Add Data, or drag into the map), QGIS (Layer > Add Layer, or drag and drop) and GeoLibre, and in Python:
+
+```python
+import geopandas as gpd
+print(gpd.list_layers("docs/sample_outputs/mda_events.gpkg"))
+gdf = gpd.read_file("docs/sample_outputs/mda_events.gpkg")
+```
+
+The writers are in `mda.geoout` (`write_geotiff`, `write_vector`, `polygons_from_labels`), so you can produce the same outputs from your own data. They need `pip install ".[gis]"` (rasterio, geopandas, pyarrow).
+
 ## References
 
 - Miller, N. A., Roan, A., Hochberg, T., Amos, J., & Kroodsma, D. A. (2018). Identifying global patterns of transshipment behavior. *Frontiers in Marine Science*, 5, 240. https://doi.org/10.3389/fmars.2018.00240
