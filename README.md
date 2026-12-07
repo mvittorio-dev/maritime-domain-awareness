@@ -154,6 +154,10 @@ Panel A shows the fairway into the port and the ferry and harbour routes traced 
 
 The practical lesson is the one in [Responsible use](#responsible-use): before using these detectors on real data, mask ports and anchorages, set thresholds against the base rate of the area, and expect most flags to have ordinary explanations. Where to get more real AIS is listed in [`data/README.md`](data/README.md).
 
+## Learning with this repo
+
+If you are studying maritime analytics, this repo doubles as a course module: cleaning AIS into trajectories, detecting gaps, loitering and rendezvous, and scoring risk near undersea infrastructure without crying wolf. The questions and exercises are in [LEARNING.md](LEARNING.md), with answer sketches you can open after trying them. Corrections and better answers are welcome.
+
 ## References
 
 - Miller, N. A., Roan, A., Hochberg, T., Amos, J., & Kroodsma, D. A. (2018). Identifying global patterns of transshipment behavior. *Frontiers in Marine Science*, 5, 240. https://doi.org/10.3389/fmars.2018.00240
